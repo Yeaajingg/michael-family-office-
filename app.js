@@ -329,12 +329,12 @@
     $("scheduleForm").addEventListener("submit", function (ev) {
       ev.preventDefault();
       var date = $("scheduleDate").value;
-      var title = $("scheduleTitle").value.trim();
+      var title = $("scheduleInput").value.trim();
       if (!date || !title) return;
       var all = getSchedule();
       all.push({ id: uid(), date: date, time: $("scheduleTime").value || "", title: title, tag: "가족", done: false });
       saveSchedule(all);
-      $("scheduleTitle").value = "";
+      $("scheduleInput").value = "";
       $("scheduleTime").value = "";
       renderSchedule();
       renderStats();
@@ -450,12 +450,12 @@
   function initBenefits() {
     $("benefitForm").addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var t = $("benefitTitle").value.trim();
+      var t = $("benefitInput").value.trim();
       if (!t) return;
       var all = getBenefits();
       all.push({ id: uid(), tag: "직접 추가", title: t, desc: "", done: false });
       saveBenefits(all);
-      $("benefitTitle").value = "";
+      $("benefitInput").value = "";
       renderBenefits();
       renderStats();
       toast("항목을 추가했습니다");
