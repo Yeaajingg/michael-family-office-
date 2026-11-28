@@ -307,6 +307,7 @@
         onclick: function () {
           saveSchedule(getSchedule().filter(function (x) { return x.id !== item.id; }));
           renderSchedule();
+          renderStats();
           toast("일정을 지웠습니다");
         }
       });
