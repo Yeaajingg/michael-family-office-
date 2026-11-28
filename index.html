@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미카엘가족 · 가족 비서실</title>
+<meta name="theme-color" content="#faf5ee">
+<meta name="description" content="미카엘가족 전용 가족 비서실">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="미카엘가족">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ───────────── 잠금 화면 ───────────── -->
+<div id="lockScreen" class="lock">
+  <div class="lock__bg" aria-hidden="true"></div>
+  <div class="lock__card">
+    <div class="lock__crest" aria-hidden="true">🏢</div>
+    <h1 class="lock__title">미카엘가족</h1>
+    <p class="lock__sub">가족 비서실</p>
+
+    <div class="lock__dots" id="pinDots" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <p class="lock__hint" id="pinHint">가족끼리 정한 4자리를 눌러 주세요</p>
+
+    <div class="keypad" id="keypad" role="group" aria-label="비밀번호 입력">
+      <button type="button" class="keypad__key" data-key="1">1</button>
+      <button type="button" class="keypad__key" data-key="2">2</button>
+      <button type="button" class="keypad__key" data-key="3">3</button>
+      <button type="button" class="keypad__key" data-key="4">4</button>
+      <button type="button" class="keypad__key" data-key="5">5</button>
+      <button type="button" class="keypad__key" data-key="6">6</button>
+      <button type="button" class="keypad__key" data-key="7">7</button>
+      <button type="button" class="keypad__key" data-key="8">8</button>
+      <button type="button" class="keypad__key" data-key="9">9</button>
+      <button type="button" class="keypad__key keypad__key--ghost" data-key="clear" aria-label="지우기">지우기</button>
+      <button type="button" class="keypad__key" data-key="0">0</button>
+      <button type="button" class="keypad__key keypad__key--ghost" data-key="back" aria-label="한 자리 지우기">⌫</button>
+    </div>
+
+    <label class="lock__remember">
+      <input type="checkbox" id="rememberMe" checked>
+      <span>이 브라우저에서는 30일간 다시 묻지 않기</span>
+    </label>
+    <p class="lock__foot">가족 전용 페이지입니다 · 비밀번호는 가족에게만 알려 주세요</p>
+  </div>
+</div>
+
+<!-- ───────────── 본문 ───────────── -->
+<div id="app" class="app" hidden>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">🏢</span>
+        <span class="brand__text">
+          <strong>미카엘가족</strong>
+          <em>가족 비서실</em>
+        </span>
+      </div>
+      <div class="topbar__right">
+        <span class="topbar__date" id="todayLabel"></span>
+        <button type="button" class="btn btn--ghost btn--sm" id="lockBtn">잠금</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 인사 -->
+    <section class="hero">
+      <p class="hero__eyebrow" id="greeting">좋은 아침이에요</p>
+      <h2 class="hero__title">오늘의 가족 비서실</h2>
+      <p class="hero__desc">일정·공지·챙길 혜택을 한 곳에 모았습니다. 각자 비서에게 할 말은 맨 아래에서 바로 복사해 붙여넣으세요.</p>
+      <ul class="hero__stats">
+        <li><strong id="statSchedule">0</strong><span>이번 주 일정</span></li>
+        <li><strong id="statBenefit">0</strong><span>남은 혜택 체크</span></li>
+        <li><strong id="statMemo">0</strong><span>비서에게 남긴 메모</span></li>
+      </ul>
+    </section>
+
+    <!-- 구성원 -->
+    <section class="section" aria-labelledby="membersTitle">
+      <h3 class="section__title" id="membersTitle"><span class="section__num">1</span>우리 가족 비서실 구성원</h3>
+      <div class="members" id="members"></div>
+    </section>
+
+    <!-- 일정 -->
+    <section class="section" aria-labelledby="scheduleTitle">
+      <h3 class="section__title" id="scheduleTitle"><span class="section__num">2</span>이번 주 가족 일정 &amp; 공지</h3>
+      <p class="section__note">예시로 넣어 둔 일정은 ✕로 지우고, 우리 가족 일정을 추가해 쓰세요. 이 브라우저에만 저장됩니다.</p>
+
+      <div class="card">
+        <form class="addrow" id="scheduleForm" autocomplete="off">
+          <input type="date" id="scheduleDate" class="input input--date" aria-label="날짜" required>
+          <input type="time" id="scheduleTime" class="input input--time" aria-label="시간(선택)">
+          <input type="text" id="scheduleTitle" class="input input--grow" placeholder="예) 온 가족 저녁 식사" aria-label="일정 내용" maxlength="60" required>
+          <button type="submit" class="btn btn--primary">추가</button>
+        </form>
+        <ul class="list" id="scheduleList"></ul>
+      </div>
+
+      <div class="card card--notice">
+        <h4 class="card__title">📢 공지 보드</h4>
+        <ul class="notice" id="noticeBoard"></ul>
+      </div>
+    </section>
+
+    <!-- 혜택 -->
+    <section class="section" aria-labelledby="benefitTitle">
+      <h3 class="section__title" id="benefitTitle"><span class="section__num">3</span>가족이 함께 챙길 혜택</h3>
+      <p class="section__note">연말에 몰리는 것들부터 모았습니다. 하나씩 눌러 체크하고, 끝나면 아래 '완료'로 넘기세요.</p>
+      <div class="card">
+        <ul class="benefits" id="benefitList"></ul>
+        <form class="addrow addrow--sub" id="benefitForm" autocomplete="off">
+          <input type="text" id="benefitTitle" class="input input--grow" placeholder="직접 챙길 항목 추가" aria-label="챙길 항목" maxlength="60">
+          <button type="submit" class="btn btn--soft">추가</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 메모 -->
+    <section class="section" aria-labelledby="memoTitle">
+      <h3 class="section__title" id="memoTitle"><span class="section__num">4</span>각자 비서에게 한마디</h3>
+      <p class="section__note">여기에 적으면 이 브라우저에만 저장됩니다. <strong>복사</strong>를 눌러 각자 피클 채팅방에 붙여넣으면 요청이 그대로 전달돼요.</p>
+      <div class="memos" id="memoList"></div>
+    </section>
+
+    <footer class="foot">
+      <p class="foot__title">🔒 개인정보 안내</p>
+      <p>이 페이지에는 <strong>전화번호·집주소·계좌 정보를 넣지 않습니다.</strong> 입력한 일정·메모는 서버로 전송되지 않고 지금 쓰는 브라우저에만 저장되며, 기기를 바꾸면 옮겨지지 않습니다.</p>
+      <p class="foot__small">미카엘가족 비서실 · family office</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
